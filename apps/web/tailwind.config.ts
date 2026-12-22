@@ -93,7 +93,8 @@ const config: Config = {
       animation: {
         shimmer: "shimmer 1.6s linear infinite",
         "pulse-ring": "pulse-ring 0.7s cubic-bezier(0.22,1,0.36,1) forwards",
-        "check-draw": "check-draw 0.45s cubic-bezier(0.22,1,0.36,1) 0.1s forwards",
+        "check-draw":
+          "check-draw 0.45s cubic-bezier(0.22,1,0.36,1) 0.1s forwards",
         "mask-reveal": "mask-reveal 0.55s cubic-bezier(0.22,1,0.36,1) both",
         typing: "typing 1.1s ease-in-out infinite",
       },

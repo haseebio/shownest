@@ -164,8 +164,8 @@ function BreakdownList({
       <h2 className="text-lg font-bold text-navy dark:text-paper">{title}</h2>
       {entries.length === 0 ? (
         <p className="mt-2 text-sm text-ink/70 dark:text-paper/70">
-          Nothing recorded yet — this fills in automatically as leads,
-          viewings, and listings come in.
+          Nothing recorded yet — this fills in automatically as leads, viewings,
+          and listings come in.
         </p>
       ) : (
         <ul className="mt-3 space-y-2 text-sm">
@@ -292,7 +292,10 @@ export default function AnalyticsPage() {
       ) : null}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard label="Total leads" value={<CountUp value={data.leadsTotal} />} />
+        <KpiCard
+          label="Total leads"
+          value={<CountUp value={data.leadsTotal} />}
+        />
         <KpiCard
           label="Conversion rate"
           value={
@@ -309,10 +312,7 @@ export default function AnalyticsPage() {
             data.avgLeadScore === null ? (
               "—"
             ) : (
-              <CountUp
-                value={data.avgLeadScore}
-                format={(n) => n.toFixed(1)}
-              />
+              <CountUp value={data.avgLeadScore} format={(n) => n.toFixed(1)} />
             )
           }
           note={data.avgLeadScore === null ? "No lead scored yet" : undefined}
@@ -590,8 +590,8 @@ export default function AnalyticsPage() {
         {!market.data || market.data.items.length === 0 ? (
           <div className="mt-4">
             <p className="text-sm text-ink/60 dark:text-paper/60">
-              No listings yet, so there are no medians to show. Add listings
-              and this table fills in.
+              No listings yet, so there are no medians to show. Add listings and
+              this table fills in.
             </p>
             <Link
               href="/dashboard/listings/new"
@@ -643,7 +643,9 @@ export default function AnalyticsPage() {
                       AED {aed.format(item.medianPriceAed)}
                       {item.purpose === "rent" ? " / year" : ""}
                     </td>
-                    <td className="py-2.5 text-right tabular-nums">{item.listingCount}</td>
+                    <td className="py-2.5 text-right tabular-nums">
+                      {item.listingCount}
+                    </td>
                   </tr>
                 ))}
               </tbody>

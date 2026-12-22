@@ -10,11 +10,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 export function LoadingState({ label = "Loading…" }: { label?: string }) {
   return (
-    <div
-      role="status"
-      aria-label={label}
-      className="space-y-3"
-    >
+    <div role="status" aria-label={label} className="space-y-3">
       <div className="skeleton h-6 w-48 rounded-lg" />
       <div className="skeleton h-32 rounded-2xl" />
       <div className="skeleton h-32 rounded-2xl" />

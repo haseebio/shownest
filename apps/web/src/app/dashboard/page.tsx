@@ -223,10 +223,7 @@ export default function DashboardPage() {
         <Link href="/dashboard/listings/new" className={primaryButtonClass}>
           Add listing
         </Link>
-        <Link
-          href="/dashboard/listings"
-          className={secondaryButtonClass}
-        >
+        <Link href="/dashboard/listings" className={secondaryButtonClass}>
           View listings
         </Link>
       </div>

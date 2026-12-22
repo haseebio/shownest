@@ -307,8 +307,18 @@ export default function BuyerChat({
             message.role === "buyer" ? (
               <motion.div
                 key={message.id}
-                initial={{ opacity: 0, y: 10, scale: 0.98, clipPath: "inset(0 0 18% 0)" }}
-                animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0 0 0% 0)" }}
+                initial={{
+                  opacity: 0,
+                  y: 10,
+                  scale: 0.98,
+                  clipPath: "inset(0 0 18% 0)",
+                }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  clipPath: "inset(0 0 0% 0)",
+                }}
                 transition={enterSpring}
                 className="flex justify-end"
               >
@@ -343,8 +353,16 @@ export default function BuyerChat({
                       {message.listings.map((listing, index) => (
                         <motion.li
                           key={listing.id}
-                          initial={{ opacity: 0, y: 14, clipPath: "inset(0 0 24% 0)" }}
-                          animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+                          initial={{
+                            opacity: 0,
+                            y: 14,
+                            clipPath: "inset(0 0 24% 0)",
+                          }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            clipPath: "inset(0 0 0% 0)",
+                          }}
                           transition={{ ...enterSpring, delay: index * 0.07 }}
                         >
                           <ListingCard listing={listing} />
@@ -430,9 +448,8 @@ export default function BuyerChat({
                 So the agent can reach you
               </h2>
               <p className="mt-0.5 text-sm text-ink/70 dark:text-paper/70">
-                Add any one of these — name, phone/WhatsApp, or email —
-                and it&rsquo;s sent with your next message. The rest are
-                optional.
+                Add any one of these — name, phone/WhatsApp, or email — and
+                it&rsquo;s sent with your next message. The rest are optional.
               </p>
             </div>
             <button
@@ -506,9 +523,7 @@ export default function BuyerChat({
             onClick={onSendContact}
             disabled={!contactReady || pending}
             aria-describedby={
-              !contactReady && !pending
-                ? `${idPrefix}-contact-hint`
-                : undefined
+              !contactReady && !pending ? `${idPrefix}-contact-hint` : undefined
             }
             className={`${primaryButtonClass} mt-3`}
           >
@@ -559,11 +574,28 @@ export default function BuyerChat({
           >
             <IconSwap iconKey={pending ? "sending" : "send"}>
               {pending ? (
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 animate-spin motion-reduce:animate-none" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5 animate-spin motion-reduce:animate-none"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                >
                   <path d="M21 12a9 9 0 1 1-6.2-8.56" />
                 </svg>
               ) : (
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="m22 2-7 20-4-9-9-4Z" />
                   <path d="M22 2 11 13" />
                 </svg>

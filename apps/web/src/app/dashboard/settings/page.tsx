@@ -154,14 +154,40 @@ function WhatsappSection() {
               >
                 <IconSwap iconKey={saving ? "loading" : "idle"}>
                   {saving ? (
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth={2.5} className="opacity-30" />
-              <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
-            </svg>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      className="h-5 w-5 animate-spin motion-reduce:animate-none"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                        className="opacity-30"
+                      />
+                      <path
+                        d="M21 12a9 9 0 0 0-9-9"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                        strokeLinecap="round"
+                      />
+                    </svg>
                   ) : (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
-              <path d="M4.5 12.5 9.5 17.5 19.5 6.5" />
-            </svg>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="h-5 w-5"
+                    >
+                      <path d="M4.5 12.5 9.5 17.5 19.5 6.5" />
+                    </svg>
                   )}
                 </IconSwap>
                 {saving ? "Saving…" : "Save"}

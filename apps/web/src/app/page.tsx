@@ -3,10 +3,7 @@ import Link from "next/link";
 import ChatWidget from "@/components/ChatWidget";
 import LandingHeader from "@/components/LandingHeader";
 import { Reveal } from "@/components/motion-primitives";
-import {
-  Eyebrow,
-  primaryButtonClass,
-} from "@/components/States";
+import { Eyebrow, primaryButtonClass } from "@/components/States";
 import { SITE_URL } from "@/lib/config";
 
 const TITLE = "ShowNest — WhatsApp lead qualification for Dubai agents";
@@ -115,36 +112,36 @@ export default function LandingPage() {
             className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/25 blur-3xl"
           />
           <div className="relative mx-auto w-full max-w-6xl px-5 pb-20 pt-16 sm:pt-24">
-          <p className="animate-mask-reveal font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brass">
-            For Dubai real-estate agents
-          </p>
-          <h1 className="mt-4 max-w-3xl animate-mask-reveal text-4xl font-bold leading-[1.05] tracking-tight text-paper [animation-delay:80ms] sm:text-6xl">
-            Turn WhatsApp enquiries into booked viewings
-          </h1>
-          <p className="mt-5 max-w-2xl animate-mask-reveal text-lg text-paper/85 [animation-delay:160ms]">
-            ShowNest is being built so a buyer enquiry on WhatsApp gets an
-            instant, qualified response — budget, timeline, area, intent — and
-            lands on your dashboard as a booked viewing, not a lost chat.
-          </p>
-          <p className="mt-3 max-w-2xl animate-mask-reveal text-base text-paper/65 [animation-delay:240ms]">
-            All four phases are live now: listings, dashboard, AI qualification,
-            WhatsApp viewing booking, analytics, and an embeddable widget. Next
-            step: a pilot with real agents.
-          </p>
-          <div className="mt-8 flex animate-mask-reveal flex-wrap gap-3 [animation-delay:320ms]">
-            <Link
-              href="/signup"
-              className={`${primaryButtonClass} min-h-[52px] px-7 py-3.5`}
-            >
-              Create your account
-            </Link>
-            <Link
-              href="/login"
-              className="inline-flex min-h-[52px] items-center rounded-xl border border-paper/30 px-7 py-3.5 text-sm font-semibold text-paper transition duration-150 hover:border-brass active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
-            >
-              Log in to the dashboard
-            </Link>
-          </div>
+            <p className="animate-mask-reveal font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brass">
+              For Dubai real-estate agents
+            </p>
+            <h1 className="mt-4 max-w-3xl animate-mask-reveal text-4xl font-bold leading-[1.05] tracking-tight text-paper [animation-delay:80ms] sm:text-6xl">
+              Turn WhatsApp enquiries into booked viewings
+            </h1>
+            <p className="mt-5 max-w-2xl animate-mask-reveal text-lg text-paper/85 [animation-delay:160ms]">
+              ShowNest is being built so a buyer enquiry on WhatsApp gets an
+              instant, qualified response — budget, timeline, area, intent — and
+              lands on your dashboard as a booked viewing, not a lost chat.
+            </p>
+            <p className="mt-3 max-w-2xl animate-mask-reveal text-base text-paper/65 [animation-delay:240ms]">
+              All four phases are live now: listings, dashboard, AI
+              qualification, WhatsApp viewing booking, analytics, and an
+              embeddable widget. Next step: a pilot with real agents.
+            </p>
+            <div className="mt-8 flex animate-mask-reveal flex-wrap gap-3 [animation-delay:320ms]">
+              <Link
+                href="/signup"
+                className={`${primaryButtonClass} min-h-[52px] px-7 py-3.5`}
+              >
+                Create your account
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex min-h-[52px] items-center rounded-xl border border-paper/30 px-7 py-3.5 text-sm font-semibold text-paper transition duration-150 hover:border-brass active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+              >
+                Log in to the dashboard
+              </Link>
+            </div>
           </div>
           <span
             aria-hidden="true"
@@ -167,7 +164,10 @@ export default function LandingPage() {
             <p className="mt-4 max-w-3xl text-ink/80 dark:text-paper/80">
               Because the first reply comes too late and follow-up never
               happens. In our research, a Dubai real-estate lead costs{" "}
-              <strong className="tabular-nums text-navy dark:text-paper">AED 525–591 on average</strong>, and{" "}
+              <strong className="tabular-nums text-navy dark:text-paper">
+                AED 525–591 on average
+              </strong>
+              , and{" "}
               <strong className="tabular-nums text-navy dark:text-paper">
                 0 of 10 Dubai agencies replied within 10 minutes in our research
               </strong>
@@ -189,65 +189,65 @@ export default function LandingPage() {
             What is live today, and what is on the roadmap?
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            <Reveal delay={0.00} className="h-full">
+            <Reveal delay={0.0} className="h-full">
               <article className="h-full rounded-2xl border border-line bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-lift dark:border-deep dark:bg-deep/60">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
-                Phase 1 · Live now
-              </p>
-              <h3 className="mt-2 text-xl font-bold text-navy dark:text-paper">
-                Listings + agent dashboard
-              </h3>
-              <p className="mt-2 text-sm text-ink/75 dark:text-paper/75">
-                Agent accounts with email and Google sign-in, listings with
-                photos, filters and statuses, and a dashboard with real counts.
-                This is the foundation everything else plugs into.
-              </p>
-            </article>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
+                  Phase 1 · Live now
+                </p>
+                <h3 className="mt-2 text-xl font-bold text-navy dark:text-paper">
+                  Listings + agent dashboard
+                </h3>
+                <p className="mt-2 text-sm text-ink/75 dark:text-paper/75">
+                  Agent accounts with email and Google sign-in, listings with
+                  photos, filters and statuses, and a dashboard with real
+                  counts. This is the foundation everything else plugs into.
+                </p>
+              </article>
             </Reveal>
             <Reveal delay={0.08} className="h-full">
               <article className="h-full rounded-2xl border border-line bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-lift dark:border-deep dark:bg-deep/60">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
-                Phase 2 · Live now
-              </p>
-              <h3 className="mt-2 text-xl font-bold text-navy dark:text-paper">
-                AI qualification brain
-              </h3>
-              <p className="mt-2 text-sm text-ink/75 dark:text-paper/75">
-                An AI assistant on your public chat link that answers buyer
-                questions from your listings, qualifies every enquiry — budget,
-                timeline, area, buy or rent — scores the lead, and shows you the
-                full transcript.
-              </p>
-            </article>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
+                  Phase 2 · Live now
+                </p>
+                <h3 className="mt-2 text-xl font-bold text-navy dark:text-paper">
+                  AI qualification brain
+                </h3>
+                <p className="mt-2 text-sm text-ink/75 dark:text-paper/75">
+                  An AI assistant on your public chat link that answers buyer
+                  questions from your listings, qualifies every enquiry —
+                  budget, timeline, area, buy or rent — scores the lead, and
+                  shows you the full transcript.
+                </p>
+              </article>
             </Reveal>
             <Reveal delay={0.16} className="h-full">
               <article className="h-full rounded-2xl border border-line bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-lift dark:border-deep dark:bg-deep/60">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
-                Phase 3 · Live now
-              </p>
-              <h3 className="mt-2 text-xl font-bold text-navy dark:text-paper">
-                WhatsApp + viewing booking
-              </h3>
-              <p className="mt-2 text-sm text-ink/75 dark:text-paper/75">
-                The full loop on WhatsApp: enquiry, qualification, viewing
-                booked with no-show risk, reminders and follow-ups — watched
-                live on your dashboard.
-              </p>
-            </article>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
+                  Phase 3 · Live now
+                </p>
+                <h3 className="mt-2 text-xl font-bold text-navy dark:text-paper">
+                  WhatsApp + viewing booking
+                </h3>
+                <p className="mt-2 text-sm text-ink/75 dark:text-paper/75">
+                  The full loop on WhatsApp: enquiry, qualification, viewing
+                  booked with no-show risk, reminders and follow-ups — watched
+                  live on your dashboard.
+                </p>
+              </article>
             </Reveal>
             <Reveal delay={0.24} className="h-full">
               <article className="h-full rounded-2xl border border-line bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-lift dark:border-deep dark:bg-deep/60">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
-                Phase 4 · Live now
-              </p>
-              <h3 className="mt-2 text-xl font-bold text-navy dark:text-paper">
-                Analytics + polish
-              </h3>
-              <p className="mt-2 text-sm text-ink/75 dark:text-paper/75">
-                Pipeline analytics, weekly PDF reports, market stats, an
-                embeddable website widget, legacy import, and audit logging.
-              </p>
-            </article>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
+                  Phase 4 · Live now
+                </p>
+                <h3 className="mt-2 text-xl font-bold text-navy dark:text-paper">
+                  Analytics + polish
+                </h3>
+                <p className="mt-2 text-sm text-ink/75 dark:text-paper/75">
+                  Pipeline analytics, weekly PDF reports, market stats, an
+                  embeddable website widget, legacy import, and audit logging.
+                </p>
+              </article>
             </Reveal>
           </div>
         </section>
@@ -319,10 +319,10 @@ export default function LandingPage() {
               <Reveal key={faq.question} className="max-w-3xl">
                 <article>
                   <h3 className="text-xl font-bold text-navy dark:text-paper">
-                  {faq.question}
-                </h3>
-                <p className="mt-2 text-ink/80 dark:text-paper/80">
-                  {faq.answer}
+                    {faq.question}
+                  </h3>
+                  <p className="mt-2 text-ink/80 dark:text-paper/80">
+                    {faq.answer}
                   </p>
                 </article>
               </Reveal>

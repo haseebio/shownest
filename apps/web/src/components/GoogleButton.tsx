@@ -18,9 +18,26 @@ export default function GoogleButton() {
         disabled
         className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink/60 shadow-card dark:border-deep dark:bg-deep dark:text-paper/60"
       >
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none">
-          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth={2.5} className="opacity-30" />
-          <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="h-5 w-5 animate-spin motion-reduce:animate-none"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="9"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            className="opacity-30"
+          />
+          <path
+            d="M21 12a9 9 0 0 0-9-9"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+          />
         </svg>
         Checking Google sign-in…
       </button>

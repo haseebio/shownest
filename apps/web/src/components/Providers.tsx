@@ -11,10 +11,7 @@ import { clearAuth, setSession, setStatus } from "@/store/auth-slice";
 import { makeStore, useAppDispatch, useAppStore, type AppStore } from "@/store";
 import { useUiStore } from "@/store/ui";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import {
-  EXIT_TRANSITION,
-  SuccessPulse,
-} from "@/components/motion-primitives";
+import { EXIT_TRANSITION, SuccessPulse } from "@/components/motion-primitives";
 
 /**
  * On load, if a refresh token exists, silently restore the session
@@ -86,7 +83,12 @@ function Toasts() {
             layout
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.97, transition: EXIT_TRANSITION }}
+            exit={{
+              opacity: 0,
+              y: 8,
+              scale: 0.97,
+              transition: EXIT_TRANSITION,
+            }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
             role={toast.kind === "error" ? "alert" : "status"}
             className={`pointer-events-auto flex items-start gap-3 rounded-2xl px-4 py-3 text-sm shadow-panel ${

@@ -61,7 +61,7 @@ per service + Postgres from $6/month (December 2026 list prices).
    `GEMINI_API_KEY` (secret, from aistudio.google.com/apikey),
    `NEXT_PUBLIC_API_URL` = api URL, `NEXT_PUBLIC_SITE_URL` = web URL,
    `AI_SERVICE_URL`, `API_URL`, `WEB_URL`, `CORS_ORIGINS` = web URL.
-4. Manual redeploy **web** (NEXT_PUBLIC_* are baked at build time) and
+4. Manual redeploy **web** (NEXT*PUBLIC*\* are baked at build time) and
    **api** (picks up AI_SERVICE_URL/CORS).
 5. Verify: `curl https://shownest-api.onrender.com/health`,
    `.../shownest-ai.../health` (provider gemini), open web URL, sign up,
@@ -76,31 +76,31 @@ update the URL env vars to whatever it actually assigns.
 
 Secret = never commit, set only in Render dashboard / local `.env`.
 
-| Var | Service | Secret | Value comes from |
-| --- | --- | --- | --- |
-| DATABASE_URL | api, admin | yes | Render Postgres (auto in Blueprint) |
-| REDIS_URL | api, worker | yes | Render Key Value (auto) |
-| JWT_ACCESS_SECRET / JWT_REFRESH_SECRET | api | yes | generated (Blueprint) / `openssl rand -hex 32` |
-| INTERNAL_API_KEY | api, ai, worker | yes | generated once, shared group |
-| GEMINI_API_KEY | ai | yes | aistudio.google.com/apikey |
-| GEMINI_MODEL | ai | no | `gemini-3.8-flash` |
-| OPENAI_API_KEY / OPENAI_MODEL | ai | yes/no | optional alternative provider |
-| AI_SERVICE_URL | api, worker | no | ai service URL |
-| API_URL | worker | no | api service URL |
-| WEB_URL / CORS_ORIGINS | api | no | web service URL |
-| TRUST_PROXY | api | no | `1` on Render |
-| NEXT_PUBLIC_API_URL | web (build) | no | api service URL |
-| NEXT_PUBLIC_SITE_URL | web (build) | no | web service URL |
-| NEXT_PUBLIC_CHAT_SUBDOMAIN | web (build) | no | optional: pins landing chat to one agency |
-| GOOGLE_CLIENT_ID / SECRET / REDIRECT_URI | api | yes | optional; Google Cloud console, redirect = api URL + `/auth/google/callback` |
-| WHATSAPP_TOKEN / VERIFY_TOKEN / APP_SECRET | api | yes | optional; Meta app (live WhatsApp) |
-| MONGO_URL / MYSQL_URL | api | yes | optional; unset = labelled fallback |
-| AWS_REGION / ACCESS_KEY_ID / SECRET_ACCESS_KEY | api | yes | optional; S3 media instead of local disk |
-| DJANGO_SECRET_KEY / ADMIN_API_KEY | admin | yes | generated (Blueprint) |
-| ALLOWED_HOSTS | admin | no | `.onrender.com` |
-| VECTOR_STORE / PINECONE_* | ai | yes | optional; default pgvector |
+| Var                                            | Service         | Secret | Value comes from                                                             |
+| ---------------------------------------------- | --------------- | ------ | ---------------------------------------------------------------------------- |
+| DATABASE_URL                                   | api, admin      | yes    | Render Postgres (auto in Blueprint)                                          |
+| REDIS_URL                                      | api, worker     | yes    | Render Key Value (auto)                                                      |
+| JWT_ACCESS_SECRET / JWT_REFRESH_SECRET         | api             | yes    | generated (Blueprint) / `openssl rand -hex 32`                               |
+| INTERNAL_API_KEY                               | api, ai, worker | yes    | generated once, shared group                                                 |
+| GEMINI_API_KEY                                 | ai              | yes    | aistudio.google.com/apikey                                                   |
+| GEMINI_MODEL                                   | ai              | no     | `gemini-3.8-flash`                                                           |
+| OPENAI_API_KEY / OPENAI_MODEL                  | ai              | yes/no | optional alternative provider                                                |
+| AI_SERVICE_URL                                 | api, worker     | no     | ai service URL                                                               |
+| API_URL                                        | worker          | no     | api service URL                                                              |
+| WEB_URL / CORS_ORIGINS                         | api             | no     | web service URL                                                              |
+| TRUST_PROXY                                    | api             | no     | `1` on Render                                                                |
+| NEXT_PUBLIC_API_URL                            | web (build)     | no     | api service URL                                                              |
+| NEXT_PUBLIC_SITE_URL                           | web (build)     | no     | web service URL                                                              |
+| NEXT_PUBLIC_CHAT_SUBDOMAIN                     | web (build)     | no     | optional: pins landing chat to one agency                                    |
+| GOOGLE_CLIENT_ID / SECRET / REDIRECT_URI       | api             | yes    | optional; Google Cloud console, redirect = api URL + `/auth/google/callback` |
+| WHATSAPP_TOKEN / VERIFY_TOKEN / APP_SECRET     | api             | yes    | optional; Meta app (live WhatsApp)                                           |
+| MONGO_URL / MYSQL_URL                          | api             | yes    | optional; unset = labelled fallback                                          |
+| AWS_REGION / ACCESS_KEY_ID / SECRET_ACCESS_KEY | api             | yes    | optional; S3 media instead of local disk                                     |
+| DJANGO_SECRET_KEY / ADMIN_API_KEY              | admin           | yes    | generated (Blueprint)                                                        |
+| ALLOWED_HOSTS                                  | admin           | no     | `.onrender.com`                                                              |
+| VECTOR*STORE / PINECONE*\*                     | ai              | yes    | optional; default pgvector                                                   |
 
-Local-only vars (ports, POSTGRES_*, RATE_LIMIT_*, PG_POOL_MAX, MEDIA_DIR)
+Local-only vars (ports, POSTGRES*\*, RATE_LIMIT*\*, PG_POOL_MAX, MEDIA_DIR)
 are documented in `infra/.env.example`.
 
 ## Cloudflare Pages (later, after adapter test)

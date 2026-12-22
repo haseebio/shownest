@@ -79,7 +79,8 @@ function validate(values: FormValues): {
   const errors: Record<string, string> = {};
 
   const title = values.title.trim();
-  if (!title) errors.title = "Give the listing a title, e.g. Palm Courtyard Villa.";
+  if (!title)
+    errors.title = "Give the listing a title, e.g. Palm Courtyard Villa.";
   else if (title.length > 200)
     errors.title = "Title must be 200 characters or fewer.";
 
@@ -440,12 +441,38 @@ export default function ListingForm({
           >
             <IconSwap iconKey={uploading ? "loading" : "idle"}>
               {uploading ? (
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth={2.5} className="opacity-30" />
-              <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
-            </svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  className="h-5 w-5 animate-spin motion-reduce:animate-none"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                    className="opacity-30"
+                  />
+                  <path
+                    d="M21 12a9 9 0 0 0-9-9"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                  />
+                </svg>
               ) : (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-5 w-5"
+                >
                   <path d="M12 16V5m0 0-5 5m5-5 5 5" />
                   <path d="M4 20h16" />
                 </svg>
@@ -499,7 +526,10 @@ export default function ListingForm({
                   aria-label={`Remove photo ${index + 1}`}
                   className="absolute -right-2 -top-2 flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-paper transition duration-150 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
                 >
-                  <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-navy shadow-card">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-navy shadow-card"
+                  >
                     ×
                   </span>
                 </button>
@@ -532,12 +562,38 @@ export default function ListingForm({
       >
         <IconSwap iconKey={pending || uploading ? "loading" : "idle"}>
           {pending || uploading ? (
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth={2.5} className="opacity-30" />
-              <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              className="h-5 w-5 animate-spin motion-reduce:animate-none"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="9"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                className="opacity-30"
+              />
+              <path
+                d="M21 12a9 9 0 0 0-9-9"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+              />
             </svg>
           ) : (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-5 w-5"
+            >
               <path d="M4.5 12.5 9.5 17.5 19.5 6.5" />
             </svg>
           )}

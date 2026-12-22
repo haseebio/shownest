@@ -307,7 +307,10 @@ export default function ListingsPage() {
           )
         ) : (
           <>
-            <p className="text-sm tabular-nums text-ink/70 dark:text-paper/70" role="status">
+            <p
+              className="text-sm tabular-nums text-ink/70 dark:text-paper/70"
+              role="status"
+            >
               Showing {pageStart}–{pageEnd} of {total} listing
               {total === 1 ? "" : "s"}
               {isFetching ? " · updating…" : ""}

@@ -89,82 +89,87 @@ export default function ChatWidget() {
         ) : null}
       </AnimatePresence>
       <AnimatePresence>
-      {open ? (
-        <motion.section
-          key="panel"
-          role="dialog"
-          aria-label="Property chat"
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.97, y: 12, transition: EXIT_TRANSITION }}
-          transition={panelSpring}
-          style={{ transformOrigin: "100% 100%" }}
-          className="fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-line bg-paper shadow-panel dark:border-deep dark:bg-abyss sm:inset-x-auto sm:bottom-24 sm:right-5 sm:h-[min(600px,calc(100dvh-8rem))] sm:w-[380px] sm:rounded-3xl"
-        >
-          <header className="flex items-center justify-between gap-3 border-b-2 border-brass/70 bg-gradient-to-br from-navy to-harbor px-4 py-3">
-            <div>
-              <p className="font-bold text-paper">Property chat</p>
-              <p className="text-xs text-paper/70">
-                Short answers. Matching listings, viewing booking.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close chat"
-              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-paper/25 bg-paper/10 px-3 py-1.5 text-sm font-semibold text-paper transition hover:bg-paper/20 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
-            >
-              Close
-            </button>
-          </header>
-
-          {subdomain ? (
-            <BuyerChat subdomain={subdomain} compact />
-          ) : (
-            <form
-              onSubmit={onSubmitCode}
-              className="flex flex-1 flex-col justify-center px-5 py-8"
-            >
-              <label
-                htmlFor="widget-agency-code"
-                className="text-base font-semibold text-navy dark:text-paper"
-              >
-                Your agency code
-              </label>
-              <p className="mt-1 text-sm text-ink/70 dark:text-paper/70">
-                It is the last part of your agency chat link, for example{" "}
-                <span className="font-mono">marina-homes</span>. Then the chat
-                starts here — no new window.
-              </p>
-              <input
-                id="widget-agency-code"
-                ref={codeInputRef}
-                type="text"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                placeholder="agency-code"
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                aria-describedby={codeError ? "widget-code-error" : undefined}
-                className="mt-4 min-h-[44px] w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base text-ink shadow-card placeholder:text-ink/40 transition focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/40 dark:border-deep dark:bg-deep dark:text-paper dark:placeholder:text-paper/40"
-              />
-              {codeError ? (
-                <p
-                  id="widget-code-error"
-                  role="alert"
-                  className="mt-2 text-sm font-medium text-red-700 dark:text-red-300"
-                >
-                  {codeError}
+        {open ? (
+          <motion.section
+            key="panel"
+            role="dialog"
+            aria-label="Property chat"
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{
+              opacity: 0,
+              scale: 0.97,
+              y: 12,
+              transition: EXIT_TRANSITION,
+            }}
+            transition={panelSpring}
+            style={{ transformOrigin: "100% 100%" }}
+            className="fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-line bg-paper shadow-panel dark:border-deep dark:bg-abyss sm:inset-x-auto sm:bottom-24 sm:right-5 sm:h-[min(600px,calc(100dvh-8rem))] sm:w-[380px] sm:rounded-3xl"
+          >
+            <header className="flex items-center justify-between gap-3 border-b-2 border-brass/70 bg-gradient-to-br from-navy to-harbor px-4 py-3">
+              <div>
+                <p className="font-bold text-paper">Property chat</p>
+                <p className="text-xs text-paper/70">
+                  Short answers. Matching listings, viewing booking.
                 </p>
-              ) : null}
-              <button type="submit" className={`${primaryButtonClass} mt-4`}>
-                Start chat
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-paper/25 bg-paper/10 px-3 py-1.5 text-sm font-semibold text-paper transition hover:bg-paper/20 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+              >
+                Close
               </button>
-            </form>
-          )}
-        </motion.section>
-      ) : null}
+            </header>
+
+            {subdomain ? (
+              <BuyerChat subdomain={subdomain} compact />
+            ) : (
+              <form
+                onSubmit={onSubmitCode}
+                className="flex flex-1 flex-col justify-center px-5 py-8"
+              >
+                <label
+                  htmlFor="widget-agency-code"
+                  className="text-base font-semibold text-navy dark:text-paper"
+                >
+                  Your agency code
+                </label>
+                <p className="mt-1 text-sm text-ink/70 dark:text-paper/70">
+                  It is the last part of your agency chat link, for example{" "}
+                  <span className="font-mono">marina-homes</span>. Then the chat
+                  starts here — no new window.
+                </p>
+                <input
+                  id="widget-agency-code"
+                  ref={codeInputRef}
+                  type="text"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  placeholder="agency-code"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  aria-describedby={codeError ? "widget-code-error" : undefined}
+                  className="mt-4 min-h-[44px] w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base text-ink shadow-card placeholder:text-ink/40 transition focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/40 dark:border-deep dark:bg-deep dark:text-paper dark:placeholder:text-paper/40"
+                />
+                {codeError ? (
+                  <p
+                    id="widget-code-error"
+                    role="alert"
+                    className="mt-2 text-sm font-medium text-red-700 dark:text-red-300"
+                  >
+                    {codeError}
+                  </p>
+                ) : null}
+                <button type="submit" className={`${primaryButtonClass} mt-4`}>
+                  Start chat
+                </button>
+              </form>
+            )}
+          </motion.section>
+        ) : null}
       </AnimatePresence>
 
       <button
@@ -176,11 +181,28 @@ export default function ChatWidget() {
       >
         <IconSwap iconKey={open ? "close" : "chat"}>
           {open ? (
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           ) : (
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
             </svg>
           )}

@@ -4,10 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
-import {
-  EXIT_TRANSITION,
-  panelSpring,
-} from "@/components/motion-primitives";
+import { EXIT_TRANSITION, panelSpring } from "@/components/motion-primitives";
 import DashboardChat from "@/components/DashboardChat";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useRealtime } from "@/lib/realtime";
@@ -38,7 +35,10 @@ function isActive(pathname: string, href: string) {
 function RealtimeDot({ status }: { status: string }) {
   if (status === "live") {
     return (
-      <span aria-hidden="true" className="relative inline-flex h-2 w-2 shrink-0">
+      <span
+        aria-hidden="true"
+        className="relative inline-flex h-2 w-2 shrink-0"
+      >
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60 motion-reduce:animate-none" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
       </span>
@@ -117,8 +117,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
     <ul className="space-y-1">
       {NAV.map((item, index) => {
         const active = isActive(pathname, item.href);
-        const firstSecondary =
-          item.secondary && !NAV[index - 1]?.secondary;
+        const firstSecondary = item.secondary && !NAV[index - 1]?.secondary;
         return (
           <li key={item.href}>
             {firstSecondary ? (
