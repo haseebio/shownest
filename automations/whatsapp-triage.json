@@ -1,0 +1,71 @@
+{
+  "name": "ShowNest WhatsApp triage (optional layer)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "shownest-whatsapp",
+        "responseMode": "responseNode",
+        "options": { "rawBody": true }
+      },
+      "id": "webhook-in",
+      "name": "Meta webhook in",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract the first text message for triage logging.\n// The api does qualification, dedupe, signature verification and booking;\n// this workflow only classifies and forwards, it never replies itself.\nconst payload = $input.first().json.body ?? $input.first().json;\nconst value = payload?.entry?.[0]?.changes?.[0]?.value ?? {};\nconst msg = value.messages?.[0];\nreturn [{ json: {\n  phoneNumberId: value.metadata?.phone_number_id ?? null,\n  from: msg?.from ?? null,\n  messageId: msg?.id ?? null,\n  text: msg?.text?.body ?? null,\n  payload,\n} }];"
+      },
+      "id": "extract",
+      "name": "Extract message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SHOWNEST_API_URL || 'http://api:4000' }}/webhooks/whatsapp",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json.payload) }}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "forward",
+      "name": "Forward to ShowNest api",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "EVENT_RECEIVED",
+        "options": { "responseCode": 200 }
+      },
+      "id": "respond",
+      "name": "Ack Meta",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Meta webhook in": {
+      "main": [[{ "node": "Extract message", "type": "main", "index": 0 }]]
+    },
+    "Extract message": {
+      "main": [
+        [{ "node": "Forward to ShowNest api", "type": "main", "index": 0 }]
+      ]
+    },
+    "Forward to ShowNest api": {
+      "main": [[{ "node": "Ack Meta", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": false }
+}

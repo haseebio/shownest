@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ShowNest Widget — local demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Local demo config. On an agency site this block + the script tag
+      // below are the whole embed (see README).
+      window.ShownestWidget = {
+        apiUrl: "http://localhost:4000",
+        subdomain: "demo",
+        agencyName: "Demo Agency",
+      };
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Demo agency website</h1>
+      <p>
+        This page stands in for an agent's own website. The ShowNest chat widget
+        is the floating button in the bottom-right corner.
+      </p>
+    </main>
+    <shownest-widget></shownest-widget>
+  </body>
+</html>

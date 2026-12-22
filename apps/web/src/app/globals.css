@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Accent/brass as text: teal / brass on light (AA on white + paper) */
+  --accent-ink: 11 107 111;
+  --brass-ink: 138 100 20;
+  --focus-ring: rgb(11 107 111 / 0.45);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Same roles on abyss/deep: bright teal / pale brass (AA on dark) */
+  --accent-ink: 45 212 191;
+  --brass-ink: 217 180 91;
+  --focus-ring: rgb(45 212 191 / 0.5);
+}
+
+body {
+  @apply bg-paper text-ink antialiased dark:bg-abyss dark:text-paper;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Balanced headlines: no orphan word dangling on the last line.
+   Pretty paragraphs: same idea for lead/body copy. */
+h1,
+h2 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #0b6b6f;
+  color: #ffffff;
+}
+
+/* One visible, consistent focus ring everywhere (keyboard users). */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Chat message lists: contained overscroll with a soft rubber-band feel,
+   thin unobtrusive scrollbar, momentum scrolling on touch. */
+.chat-scroll {
+  /* Masked scroll edges: content dissolves at the top/bottom rim
+     instead of being hard-clipped. The lists pad 24px at both ends
+     (py-6), more than the 20px fade, so the first/last message is
+     fully readable when scrolled to either end. */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20px,
+    black calc(100% - 20px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20px,
+    black calc(100% - 20px),
+    transparent
+  );
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(11 107 111 / 0.35) transparent;
+}
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(11 107 111 / 0.35);
+}
+
+/* Skeleton shimmer (Doherty: UI answers instantly, content follows). */
+.skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgb(10 30 56 / 0.06) 25%,
+    rgb(10 30 56 / 0.13) 50%,
+    rgb(10 30 56 / 0.06) 75%
+  );
+  background-size: 800px 100%;
+  @apply animate-shimmer motion-reduce:animate-none;
+}
+.dark .skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgb(246 249 249 / 0.05) 25%,
+    rgb(246 249 249 / 0.12) 50%,
+    rgb(246 249 249 / 0.05) 75%
+  );
+}
+
+/* Success check stroke (drawn, then the ring pulses — tip 1). */
+.check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  @apply animate-check-draw motion-reduce:animate-none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .check-path {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Dialogs/popovers enter from scale .95 (never 0) with the shared
+   strong ease-out; the reduced-motion block below flattens it. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+dialog[open] {
+  animation: pop-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

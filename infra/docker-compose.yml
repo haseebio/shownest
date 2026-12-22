@@ -1,0 +1,159 @@
+name: shownest
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Phase 3: activity feed + conversation archive (api degrades gracefully
+  # if Mongo is down; core flows never block on it).
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ../services/api
+    env_file: .env
+    environment:
+      PORT: 4000
+    ports:
+      - "${API_PORT:-4000}:4000"
+    volumes:
+      # Uploaded listing photos survive container rebuilds.
+      - api_media:/app/media-data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../apps/web
+      args:
+        # NEXT_PUBLIC_* are baked into the web bundle at build time. The
+        # browser runs on the host, so localhost ports are correct here.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_CHAT_SUBDOMAIN: ${NEXT_PUBLIC_CHAT_SUBDOMAIN:-}
+    env_file: .env
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - api
+
+  n8n:
+    image: n8nio/n8n:1.76.1
+    environment:
+      N8N_PORT: 5678
+      GENERIC_TIMEZONE: Asia/Dubai
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  # Phase 2 stub: FastAPI health endpoint only, AI brain arrives in Phase 2.
+  # Phase 2: LangChain qualification + RAG + scoring (fallback engine
+  # without AI keys, labelled in every response).
+  ai-service:
+    build:
+      context: ../services/ai-service
+    env_file: .env
+    environment:
+      API_URL: http://api:4000
+    ports:
+      - "${AI_SERVICE_PORT:-8000}:8000"
+    depends_on:
+      - api
+
+  # Phase 3: BullMQ reminders/follow-ups with 60s polling backstop.
+  worker:
+    build:
+      context: ../services/worker
+    env_file: .env
+    environment:
+      WORKER_PORT: 4100
+      API_URL: http://api:4000
+      AI_SERVICE_URL: http://ai-service:8000
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "${WORKER_PORT:-4100}:4100"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  # Phase 4: MySQL legacy-import staging (cleaned rows promote to Postgres).
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: shownest_legacy
+      MYSQL_USER: shownest
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Phase 4: Django + DRF read-only back-office (tenants, usage).
+  # First boot: docker compose exec admin python manage.py migrate
+  #             docker compose exec admin python manage.py createsuperuser
+  admin:
+    build:
+      context: ../services/admin
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      DJANGO_DEBUG: "0"
+      ALLOWED_HOSTS: "*"
+    ports:
+      - "${ADMIN_PORT:-8001}:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  api_media:
+  postgres_data:
+  redis_data:
+  n8n_data:
+  mongo_data:
+  mysql_data:

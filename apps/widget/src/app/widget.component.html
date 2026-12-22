@@ -1,0 +1,152 @@
+<button
+  type="button"
+  class="sn-launcher"
+  (click)="toggle()"
+  [attr.aria-expanded]="open()"
+  aria-controls="sn-panel"
+  [attr.aria-label]="open() ? 'Close chat' : 'Chat with ' + agencyName"
+>
+  @if (open()) {
+    <span aria-hidden="true">✕</span>
+  } @else {
+    <span aria-hidden="true">💬</span>
+    <span class="sn-launcher-label">Chat</span>
+  }
+</button>
+
+@if (open()) {
+  <section id="sn-panel" class="sn-panel" aria-label="Property chat">
+    <header class="sn-header">
+      <div>
+        <strong>{{ agencyName }}</strong>
+        <span>Ask about listings · book a viewing</span>
+      </div>
+      <button
+        type="button"
+        class="sn-close"
+        (click)="toggle()"
+        aria-label="Close chat"
+      >
+        ✕
+      </button>
+    </header>
+
+    <div class="sn-messages" aria-live="polite" aria-label="Conversation">
+      @for (message of messages(); track $index) {
+        <div class="sn-row" [class.sn-row-buyer]="message.from === 'buyer'">
+          <p
+            class="sn-bubble"
+            [class.sn-bubble-buyer]="message.from === 'buyer'"
+          >
+            {{ message.text }}
+          </p>
+        </div>
+
+        @if (message.listings?.length) {
+          <div class="sn-cards">
+            @for (listing of message.listings; track listing.id) {
+              <article class="sn-card">
+                <strong>{{ listing.title }}</strong>
+                <span
+                  >{{ listing.area }}, {{ listing.city }} · {{ listing.type }} ·
+                  {{ listing.purpose }}</span
+                >
+                <span class="sn-price">{{ price(listing) }}</span>
+                @if (listing.beds !== null || listing.baths !== null) {
+                  <span>
+                    @if (listing.beds !== null) {
+                      {{ listing.beds }} bed
+                    }
+                    @if (listing.baths !== null) {
+                      · {{ listing.baths }} bath
+                    }
+                  </span>
+                }
+              </article>
+            }
+          </div>
+        }
+
+        @if (message.viewing) {
+          <article class="sn-viewing" role="status">
+            <strong>✓ Viewing booked</strong>
+            @if (when(message.viewing); as time) {
+              <span>{{ time }}</span>
+            }
+            <span>The agent will confirm the details with you.</span>
+          </article>
+        }
+      }
+
+      @if (sending()) {
+        <div class="sn-row" aria-label="Agent is typing">
+          <p class="sn-bubble sn-typing">
+            <span></span><span></span><span></span>
+          </p>
+        </div>
+      }
+
+      @if (error()) {
+        <div class="sn-error" role="alert">
+          <span>{{ error() }}</span>
+          <button type="button" (click)="retry()" [disabled]="sending()">
+            Retry
+          </button>
+        </div>
+      }
+
+      @if (askContact()) {
+        <form class="sn-contact" (submit)="submitContact($event)">
+          <p>
+            Share your name and phone so the agent can follow up and confirm
+            viewings.
+          </p>
+          <label>
+            Your name
+            <input
+              name="contactName"
+              [value]="contactName()"
+              (input)="contactName.set($any($event.target).value)"
+              autocomplete="name"
+              required
+            />
+          </label>
+          <label>
+            Phone / WhatsApp
+            <input
+              name="contactPhone"
+              [value]="contactPhone()"
+              (input)="contactPhone.set($any($event.target).value)"
+              type="tel"
+              autocomplete="tel"
+              required
+            />
+          </label>
+          <button
+            type="submit"
+            [disabled]="
+              sending() || !contactName().trim() || !contactPhone().trim()
+            "
+          >
+            Send details
+          </button>
+        </form>
+      }
+    </div>
+
+    <form class="sn-composer" (submit)="send($event)">
+      <label class="sn-sr-only" for="sn-input">Your message</label>
+      <input
+        id="sn-input"
+        name="draft"
+        [value]="draft()"
+        (input)="draft.set($any($event.target).value)"
+        placeholder="e.g. 2-bed in JLT under AED 1.2M, viewing Saturday 11am"
+        autocomplete="off"
+      />
+      <button type="submit" [disabled]="sending() || !draft().trim()">
+        Send
+      </button>
+    </form>
+  </section>
+}

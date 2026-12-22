@@ -1,0 +1,12 @@
+{
+  "name": "shownest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ShowNest monorepo root (tooling only)",
+  "scripts": {
+    "lint": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.4.2"
+  }
+}

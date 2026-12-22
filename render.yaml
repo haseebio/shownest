@@ -1,0 +1,150 @@
+# ShowNest — Render Blueprint (free-tier live demo subset + optional extras)
+# Docs: docs/deploy-live.md — read the free-tier limits there first.
+# Free web services sleep after 15 min idle (~1 min wake); free Postgres
+# expires 30 days after creation (+14-day grace). Demo, not production.
+#
+# Order of operations: create Blueprint -> fill sync:false vars after first
+# deploy (URLs only exist then) -> redeploy api/web -> seed DEMO data.
+
+envVarGroups:
+  - name: shownest-shared
+    envVars:
+      # Same value on api + ai-service + worker (x-internal-key).
+      - key: INTERNAL_API_KEY
+        generateValue: true
+
+services:
+  # ---- Web (Next.js standalone Docker image) ----
+  # Proven path. Cloudflare Pages needs an OpenNext adapter test first
+  # (output: "standalone" + headers() do not static-export as-is);
+  # see docs/deploy-live.md.
+  - type: web
+    name: shownest-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/web/Dockerfile
+    dockerContext: ./apps/web
+    healthCheckPath: /
+    envVars:
+      # Baked at build time by Next; set to the api service URL, then
+      # trigger a manual redeploy so the bundle picks it up.
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+
+  # ---- API (Express + Socket.io + GraphQL) ----
+  - type: web
+    name: shownest-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/api/Dockerfile
+    dockerContext: ./services/api
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: shownest-shared
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shownest-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: shownest-redis
+          type: keyvalue
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      # Fill after web + ai-service exist, then redeploy:
+      - key: AI_SERVICE_URL
+        sync: false # https://shownest-ai.onrender.com
+      - key: WEB_URL
+        sync: false # https://shownest-web.onrender.com
+      - key: CORS_ORIGINS
+        sync: false # same as WEB_URL
+      # Optional, leave unset for demo: GOOGLE_CLIENT_ID/SECRET,
+      # WHATSAPP_TOKEN/VERIFY_TOKEN/APP_SECRET, MONGO_URL, MYSQL_URL,
+      # AWS_* (media falls back to local disk — ephemeral on Render).
+
+  # ---- AI service (FastAPI + LangChain) ----
+  - type: web
+    name: shownest-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/ai-service/Dockerfile
+    dockerContext: ./services/ai-service
+    healthCheckPath: /health
+    dockerCommand: sh -c "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - fromGroup: shownest-shared
+      - key: GEMINI_API_KEY
+        sync: false # secret: from aistudio.google.com/apikey
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      # Without a key it runs the labelled deterministic fallback.
+
+  # ---- Worker (BullMQ reminders/follow-ups + weekly PDF) ----
+  # Render background workers are paid-only; run as a free web service
+  # (it already serves /health) so the demo stays $0. It sleeps when
+  # idle, so reminders only fire while something keeps it awake —
+  # the api polling backstop covers follow-ups meanwhile.
+  - type: web
+    name: shownest-worker
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/worker/Dockerfile
+    dockerContext: ./services/worker
+    healthCheckPath: /health
+    dockerCommand: sh -c "WORKER_PORT=$PORT node index.js"
+    envVars:
+      - fromGroup: shownest-shared
+      - key: REDIS_URL
+        fromService:
+          name: shownest-redis
+          type: keyvalue
+          property: connectionString
+      - key: API_URL
+        sync: false # https://shownest-api.onrender.com
+      - key: AI_SERVICE_URL
+        sync: false # https://shownest-ai.onrender.com
+
+  # ---- Admin (Django read-only back-office) — OPTIONAL ----
+  # Delete this block to save free instance hours; demo works without it.
+  - type: web
+    name: shownest-admin
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/admin/Dockerfile
+    dockerContext: ./services/admin
+    healthCheckPath: /health
+    dockerCommand: sh -c "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shownest-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+
+  # ---- Redis (Key Value) ----
+  - type: keyvalue
+    name: shownest-redis
+    plan: free
+    maxmemoryPolicy: noeviction
+
+databases:
+  # Free: 1 GB, expires 30 days after creation (+14-day grace), no backups.
+  # pgvector is supported: api migration runs CREATE EXTENSION vector.
+  - name: shownest-db
+    plan: free
+    databaseName: shownest
+    user: shownest

@@ -1,0 +1,17 @@
+node_modules
+.env
+dist
+build
+.next
+coverage
+*.log
+.DS_Store
+.env.*
+!.env.example
+infra/.env
+media-data/
+reports-data/
+__pycache__/
+.pytest_cache/
+.angular/
+*.tsbuildinfo
