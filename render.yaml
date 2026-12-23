@@ -79,7 +79,7 @@ services:
     dockerfilePath: ./services/ai-service/Dockerfile
     dockerContext: ./services/ai-service
     healthCheckPath: /health
-    dockerCommand: sh -c 'uvicorn main:app --host 0.0.0.0 --port $PORT'
+    dockerCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     envVars:
       - fromGroup: shownest-shared
       - key: GEMINI_API_KEY
@@ -100,7 +100,7 @@ services:
     dockerfilePath: ./services/worker/Dockerfile
     dockerContext: ./services/worker
     healthCheckPath: /health
-    dockerCommand: sh -c 'WORKER_PORT=$PORT node index.js'
+    dockerCommand: node index.js
     envVars:
       - fromGroup: shownest-shared
       - key: REDIS_URL
@@ -122,7 +122,7 @@ services:
     dockerfilePath: ./services/admin/Dockerfile
     dockerContext: ./services/admin
     healthCheckPath: /health
-    dockerCommand: sh -c 'gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2'
+    dockerCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2
     envVars:
       - key: DATABASE_URL
         fromDatabase:
