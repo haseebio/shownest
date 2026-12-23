@@ -16,7 +16,7 @@ import { createWeeklyReporter } from "./lib/weekly-report.js";
 
 const trimSlash = (url) => url.replace(/\/+$/, "");
 const config = {
-  port: Number(process.env.WORKER_PORT ?? 4100),
+  port: Number(process.env.WORKER_PORT ?? process.env.PORT ?? 4100),
   redisUrl: process.env.REDIS_URL ?? "redis://localhost:6379",
   apiUrl: trimSlash(process.env.API_URL ?? "http://api:4000"),
   internalApiKey: process.env.INTERNAL_API_KEY ?? "",
