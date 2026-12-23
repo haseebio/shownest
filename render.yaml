@@ -140,6 +140,7 @@ services:
     name: shownest-redis
     plan: free
     maxmemoryPolicy: noeviction
+    ipAllowList: [] # internal only; required by Render for Key Value
 
 databases:
   # Free: 1 GB, expires 30 days after creation (+14-day grace), no backups.
