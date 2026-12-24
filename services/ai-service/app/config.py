@@ -20,8 +20,8 @@ class Settings:
     gemini_model: str = "gemini-2.0-flash"
     openai_embedding_model: str = "text-embedding-3-small"
     gemini_embedding_model: str = "models/text-embedding-004"
-    api_timeout_seconds: float = 10.0
-    llm_timeout_seconds: float = 30.0
+    api_timeout_seconds: float = 20.0
+    llm_timeout_seconds: float = 12.0
     vector_store: str = "pgvector"
     pinecone_api_key: str | None = None
     pinecone_index: str | None = None
@@ -79,8 +79,8 @@ def get_settings() -> Settings:
             _clean(os.environ.get("GEMINI_EMBEDDING_MODEL"))
             or "models/text-embedding-004"
         ),
-        api_timeout_seconds=_float_env("API_TIMEOUT_SECONDS", 10.0),
-        llm_timeout_seconds=_float_env("LLM_TIMEOUT_SECONDS", 30.0),
+        api_timeout_seconds=_float_env("API_TIMEOUT_SECONDS", 20.0),
+        llm_timeout_seconds=_float_env("LLM_TIMEOUT_SECONDS", 12.0),
         vector_store=(_clean(os.environ.get("VECTOR_STORE")) or "pgvector").lower(),
         pinecone_api_key=_clean(os.environ.get("PINECONE_API_KEY")),
         pinecone_index=_clean(os.environ.get("PINECONE_INDEX")),

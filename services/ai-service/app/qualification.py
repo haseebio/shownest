@@ -436,7 +436,14 @@ async def qualify(
     provider = settings.llm_provider
     llm_ok = provider != "fallback"
 
-    if llm_ok:
+    # Speed: deterministic extraction already covers intent/area/budget/beds
+    # (110-test engine). A second sequential LLM call per message doubled
+    # latency past 60s on free hosting. Only ask the LLM to extract when
+    # deterministic found no core criteria at all.
+    core_known = bool(
+        state.intent or state.area or state.budget_max_aed or state.beds_needed
+    )
+    if llm_ok and not core_known:
         try:
             extracted = await llm_extract(request.conversation, settings, now)
             _merge_llm_extraction(state, extracted)
