@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { TextField } from "@/components/Field";
+import { PasswordField, TextField } from "@/components/Field";
 import GoogleButton from "@/components/GoogleButton";
 import { IconSwap } from "@/components/motion-primitives";
 import { Eyebrow, primaryButtonClass } from "@/components/States";
@@ -38,6 +38,7 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [wrongCredentials, setWrongCredentials] = useState(false);
 
   const googleError = searchParams.get("error");
   const googleErrorMessage = googleError
@@ -60,6 +61,7 @@ export default function LoginForm() {
     if (!password) errors.password = "Enter your password to log in.";
     setFieldErrors(errors);
     setFormError(null);
+    setWrongCredentials(false);
     if (Object.keys(errors).length > 0) return;
 
     try {
@@ -80,7 +82,8 @@ export default function LoginForm() {
         mapped[field] = messages.join(" ");
       }
       setFieldErrors(mapped);
-      if (Object.keys(mapped).length === 0) setFormError(parsed.formError);
+      if (parsed.code === "invalid_credentials") setWrongCredentials(true);
+      else if (Object.keys(mapped).length === 0) setFormError(parsed.formError);
     }
   }
 
@@ -123,6 +126,37 @@ export default function LoginForm() {
         </p>
       ) : null}
 
+      {wrongCredentials ? (
+        <div
+          role="alert"
+          className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 dark:border-red-900/50 dark:bg-red-950/30"
+        >
+          <p className="text-sm font-medium text-red-800 dark:text-red-200">
+            Email or password is wrong. Check the password with the eye button,
+            or create an account if you are new here.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setWrongCredentials(false);
+                setPassword("");
+                document.getElementById("login-password")?.focus();
+              }}
+              className="min-h-[44px] rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink dark:border-red-800 dark:text-red-200"
+            >
+              Try again
+            </button>
+            <Link
+              href="/signup"
+              className="inline-flex min-h-[44px] items-center rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+            >
+              Create an account
+            </Link>
+          </div>
+        </div>
+      ) : null}
+
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <TextField
           id="login-email"
@@ -138,10 +172,9 @@ export default function LoginForm() {
           error={fieldErrors.email}
           placeholder="you@agency.example"
         />
-        <TextField
+        <PasswordField
           id="login-password"
           label="Password"
-          type="password"
           autoComplete="current-password"
           required
           value={password}

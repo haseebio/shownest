@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { TextField } from "@/components/Field";
+import { PasswordField, TextField } from "@/components/Field";
 import GoogleButton from "@/components/GoogleButton";
 import { IconSwap } from "@/components/motion-primitives";
 import { Eyebrow, primaryButtonClass } from "@/components/States";
@@ -136,10 +136,9 @@ export default function SignupForm() {
           error={fieldErrors.email}
           placeholder="you@agency.example"
         />
-        <TextField
+        <PasswordField
           id="signup-password"
           label="Password"
-          type="password"
           autoComplete="new-password"
           required
           value={password}

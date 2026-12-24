@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type {
   InputHTMLAttributes,
   ReactNode,
@@ -145,6 +148,72 @@ export function TextAreaField({
         className={inputClass}
         {...props}
       />
+    </FieldShell>
+  );
+}
+
+export function PasswordField({
+  id,
+  label,
+  error,
+  hint,
+  ...props
+}: Omit<TextFieldProps, "type">) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <FieldShell id={id} label={label} error={error} hint={hint}>
+      <div className="relative">
+        <input
+          id={id}
+          type={visible ? "text" : "password"}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={
+            [error ? `${id}-error` : null, hint ? `${id}-hint` : null]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
+          className={`${inputClass} pr-12`}
+          {...props}
+        />
+        <button
+          type="button"
+          onClick={() => setVisible((v) => !v)}
+          aria-label={visible ? "Hide password" : "Show password"}
+          aria-pressed={visible}
+          className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-ink/60 transition hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink dark:text-paper/60 dark:hover:text-paper"
+        >
+          {visible ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-5 w-5"
+            >
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="m3 3 18 18" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-5 w-5"
+            >
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          )}
+        </button>
+      </div>
     </FieldShell>
   );
 }

@@ -109,12 +109,12 @@ async function postJson(
 // Throws on timeout, HTTP error, or invalid response shape. Callers decide
 // the fallback (public chat: canned reply + needs_human; embed: log + NULL).
 export async function qualify(input: QualifyRequest): Promise<QualifyResponse> {
-  const data = await postJson("/qualify", input, 10_000);
+  const data = await postJson("/qualify", input, 60_000);
   return qualifyResponseSchema.parse(data);
 }
 
 export async function embed(text: string): Promise<number[]> {
-  const data = await postJson("/embed", { text }, 10_000);
+  const data = await postJson("/embed", { text }, 30_000);
   return embedResponseSchema.parse(data).embedding;
 }
 
